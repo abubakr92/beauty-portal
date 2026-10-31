@@ -56,19 +56,18 @@
   text-decoration: none;
 }
 
-.reminder {
-  text-align: center;
-}
-
-.reminder p {
+.contact p {
   margin: 0 0 14px;
-  font-family: var(--font-display), serif;
-  font-size: 17px;
-  font-style: italic;
+  font-size: 13px;
+  line-height: 1.45;
 }
 
-.reminder span {
-  font-size: 12px;
+.grid .contact a {
+  margin: 0;
+  border: 1px solid var(--gold-400);
+  border-radius: 999px;
+  padding: 8px 18px;
+  color: var(--gold-300);
 }
 
 .copyright {
@@ -80,10 +79,6 @@
 @media (max-width: 900px) {
   .grid {
     grid-template-columns: 1.5fr repeat(2, 1fr);
-  }
-
-  .reminder {
-    text-align: left;
   }
 }
 
@@ -98,7 +93,7 @@
   }
 
   .brand,
-  .reminder {
+  .contact {
     grid-column: 1 / -1;
   }
 

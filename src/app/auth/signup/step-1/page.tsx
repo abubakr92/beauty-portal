@@ -30,7 +30,7 @@ export default function SignupAccountPage() {
           </label>
 
           <PrimaryButton>Continue</PrimaryButton>
-          <SocialButtons />
+          <SocialButtons nextHref="/auth/signup/step-2" />
           <p className={styles.accountFooter}>Already have an account? <Link href="/auth/login">Log In</Link></p>
         </AuthForm>
       </AuthCard>

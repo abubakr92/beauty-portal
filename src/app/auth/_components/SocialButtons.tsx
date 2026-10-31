@@ -5,13 +5,13 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import styles from "../auth.module.css";
 
-export default function SocialButtons() {
+export default function SocialButtons({ nextHref = "/portal/home" }: { nextHref?: string }) {
   const router = useRouter();
   const [provider, setProvider] = useState<"Google" | "Apple" | null>(null);
 
   function continueWith(nextProvider: "Google" | "Apple") {
     setProvider(nextProvider);
-    window.setTimeout(() => router.push("/portal/home"), 350);
+    window.setTimeout(() => router.push(nextHref), 350);
   }
 
   return (

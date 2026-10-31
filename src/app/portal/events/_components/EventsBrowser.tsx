@@ -2,14 +2,19 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import EventSpotlight from "@/components/shared/EventSpotlight";
+import PromoteEventCard from "@/components/shared/PromoteEventCard";
 import type { EventSearchFilters } from "./EventsSearchPanel";
-import { categoryCounts, eventCategories, events } from "../data";
+import { eventCategories, events, upcomingEvents } from "../data";
 import styles from "../page.module.css";
 
-const highlightedCalendarDays: Record<string, Set<number>> = {
-  "2025-4": new Set([8, 15, 22, 24, 25]),
-};
+const subscribeToNothing = () => () => {};
+
+function getCurrentMonthKey() {
+  const today = new Date();
+  return `${today.getFullYear()}-${today.getMonth()}`;
+}
 
 function LocationIcon() {
   return (
@@ -48,7 +53,8 @@ function matchesCategory(eventCategory: string, activeCategory: string) {
 
 export default function EventsBrowser() {
   const [activeCategory, setActiveCategory] = useState("All Events");
-  const [calendarMonth, setCalendarMonth] = useState(() => new Date(2025, 4, 1));
+  const currentMonthKey = useSyncExternalStore(subscribeToNothing, getCurrentMonthKey, () => null);
+  const [monthOffset, setMonthOffset] = useState(0);
   const [selectedDay, setSelectedDay] = useState<number | null>(null);
   const [searchFilters, setSearchFilters] = useState<EventSearchFilters>({ query: "", location: "all", date: "all" });
 
@@ -60,17 +66,26 @@ export default function EventsBrowser() {
     return () => window.removeEventListener("events:filter", receiveFilters);
   }, []);
 
-  const visibleEvents = events.filter((event) => {
+  const visibleEvents = upcomingEvents.filter((event) => {
     const normalizedQuery = searchFilters.query.trim().toLowerCase();
     return matchesCategory(event.category, activeCategory)
       && (!normalizedQuery || `${event.title} ${event.description} ${event.category}`.toLowerCase().includes(normalizedQuery))
       && (searchFilters.location === "all" || event.location.includes(searchFilters.location))
-      && (searchFilters.date === "all" || event.day === searchFilters.date);
+      && (searchFilters.date === "all" || event.date === searchFilters.date);
   });
-  const calendarWeeks = useMemo(() => getCalendarWeeks(calendarMonth), [calendarMonth]);
-  const calendarKey = `${calendarMonth.getFullYear()}-${calendarMonth.getMonth()}`;
-  const eventDays = highlightedCalendarDays[calendarKey] ?? new Set<number>();
-  const monthLabel = new Intl.DateTimeFormat("en", { month: "long", year: "numeric" }).format(calendarMonth);
+  const calendarMonth = useMemo(() => {
+    if (!currentMonthKey) return null;
+    const [year, month] = currentMonthKey.split("-").map(Number);
+    return new Date(year, month + monthOffset, 1);
+  }, [currentMonthKey, monthOffset]);
+  const calendarWeeks = useMemo(() => calendarMonth ? getCalendarWeeks(calendarMonth) : [], [calendarMonth]);
+  const eventDays = useMemo(() => {
+    if (!calendarMonth) return new Set<number>();
+    const monthPrefix = `${calendarMonth.getFullYear()}-${String(calendarMonth.getMonth() + 1).padStart(2, "0")}`;
+    return new Set(events.filter((event) => event.date.startsWith(monthPrefix)).map((event) => Number(event.day)));
+  }, [calendarMonth]);
+  const monthLabel = calendarMonth ? new Intl.DateTimeFormat("en", { month: "long", year: "numeric" }).format(calendarMonth) : "";
+  const categoryCounts = eventCategories.map((label) => ({ label, count: events.filter((event) => matchesCategory(event.category, label)).length }));
 
   function selectCategory(category: string) {
     setActiveCategory(category);
@@ -78,13 +93,15 @@ export default function EventsBrowser() {
   }
 
   function changeMonth(offset: number) {
-    setCalendarMonth((current) => new Date(current.getFullYear(), current.getMonth() + offset, 1));
+    setMonthOffset((current) => current + offset);
     setSelectedDay(null);
   }
 
   return (
     <div className={styles.contentGrid}>
       <div className={styles.eventColumn}>
+        <EventSpotlight />
+
         <nav className={styles.categoryTabs} aria-label="Event categories">
           {eventCategories.map((category) => (
             <button
@@ -99,7 +116,7 @@ export default function EventsBrowser() {
         </nav>
 
         <section className={styles.featuredEvents} id="featured-events" aria-labelledby="featured-events-heading">
-          <h2 id="featured-events-heading">Featured Upcoming Events</h2>
+          <h2 id="featured-events-heading">Upcoming Events Near You</h2>
           <div className={styles.eventList} aria-live="polite">
             {visibleEvents.map((event) => (
               <article className={styles.eventCard} key={event.id}>
@@ -150,12 +167,6 @@ export default function EventsBrowser() {
       </div>
 
       <aside className={styles.sidebar} aria-label="Event tools and highlights">
-        <section className={styles.submitCard} id="submit-event">
-          <h2>Submit Your Event</h2>
-          <p>Host an event for our community?</p>
-          <Link href="/portal/events/submit">Submit Event</Link>
-        </section>
-
         <section className={styles.sidebarCard}>
           <h2><Image src="/events/icon-calendar.svg" alt="" width={24} height={24} /> Event Calendar</h2>
           <div className={styles.calendarHeader}>
@@ -211,18 +222,7 @@ export default function EventsBrowser() {
           <button className={styles.categoryReset} onClick={() => selectCategory("All Events")} type="button">View All Categories</button>
         </section>
 
-        <section className={styles.sidebarCard}>
-          <h2><span className={styles.flameIcon} aria-hidden="true">♨</span> Featured This Month</h2>
-          <Link className={styles.monthFeature} href="/portal/events/preparing-hearts-muharram">
-            <div><Image src="/shared/business-feast.png" alt="" fill sizes="145px" /></div>
-            <span>
-              <strong>Preparing Our Hearts for Muharram</strong>
-              <small>Workshop</small>
-              <em><Image src="/events/icon-time.svg" alt="" width={17} height={17} />11:00 AM – 1:00 PM</em>
-              <em><LocationIcon />Islamabad, PK</em>
-            </span>
-          </Link>
-        </section>
+        <PromoteEventCard />
       </aside>
     </div>
   );

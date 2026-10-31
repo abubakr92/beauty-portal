@@ -3,14 +3,16 @@
 //   export { default } from "./_previous/PreviousHomePage";
 import Image from "next/image";
 import Link from "next/link";
+import EventSpotlight from "@/components/shared/EventSpotlight";
+import FeedbackButton from "@/components/shared/FeedbackButton";
 import MainFooter from "@/components/shared/MainFooter";
+import PromoteEventCard from "@/components/shared/PromoteEventCard";
 import {
   ArrowIcon,
   BookIcon,
-  CalendarIcon,
-  GlobeIcon,
+  BookmarkIcon,
+  ChatIcon,
   HeartIcon,
-  LeafIcon,
   MapPinIcon,
   StoreIcon,
   UsersIcon,
@@ -20,17 +22,16 @@ import {
   appFeatures,
   journeyResources,
   memberName,
-  missionPillars,
+  memberProfile,
   nearbyBusinesses,
-  spotlightEvent,
+  recentDiscussions,
 } from "./data";
 import styles from "./page.module.css";
 
-const pillarIcons = {
-  leaf: LeafIcon,
-  users: UsersIcon,
+const activityIcons = {
+  chat: ChatIcon,
   heart: HeartIcon,
-  globe: GlobeIcon,
+  bookmark: BookmarkIcon,
 };
 
 export default function HomePage() {
@@ -39,7 +40,7 @@ export default function HomePage() {
       <main className={styles.page}>
         <section className={styles.hero}>
           <div className={styles.heroCopy}>
-            <p className={styles.greeting}>Assalamu alaykum,</p>
+            <p className={styles.greeting}>As-salamu alaykum,</p>
             <h1>
               {memberName} <HeartIcon className={styles.nameHeart} />
               <span>Welcome to Your Space</span>
@@ -47,9 +48,6 @@ export default function HomePage() {
             <p className={styles.heroText}>
               A faith-centered community created for Muslim women to connect, grow, and make a positive impact.
             </p>
-            <Link className={styles.goldButton} href="#explore">
-              Explore Now <ArrowIcon />
-            </Link>
           </div>
 
           <div className={styles.heroDevices} aria-hidden="true">
@@ -59,7 +57,7 @@ export default function HomePage() {
               alt=""
               width={460}
               height={948}
-              sizes="(max-width: 760px) 34vw, 200px"
+              sizes="130px"
             />
             <Image
               className={styles.frontPhone}
@@ -67,86 +65,16 @@ export default function HomePage() {
               alt=""
               width={680}
               height={1146}
-              priority
-              sizes="(max-width: 760px) 50vw, 300px"
+              sizes="180px"
             />
           </div>
 
-          <p className={styles.heroQuote}>
-            When women support each other, extraordinary things happen.
-            <HeartIcon />
-          </p>
+          <p className={styles.heroQuote}>When women support each other, extraordinary things happen.</p>
         </section>
 
-        <section className={styles.mission} aria-labelledby="mission-title">
-          <Image className={styles.missionFloral} src="/sanctuary/sanctuary-floral-corner.png" alt="" width={96} height={96} />
-          <div className={styles.missionHeading}>
-            <p className={styles.eyebrow}>Our Mission</p>
-            <h2 id="mission-title">Together, We Build Brighter Tomorrows</h2>
-          </div>
-          <p className={styles.missionText}>
-            Nothing But Beauty Portal is a global platform for Muslim women who love the Ahlulbayt (AS). We connect,
-            uplift and empower through sisterhood, knowledge, business, wellness, and purpose — creating a kinder
-            world, one woman at a time.
-          </p>
-          <ul className={styles.pillars}>
-            {missionPillars.map((pillar) => {
-              const PillarIcon = pillarIcons[pillar.icon];
-              return (
-                <li key={pillar.label}>
-                  <PillarIcon />
-                  <span>{pillar.label}</span>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-
-        <div className={styles.dashboard} id="explore">
+        <div className={styles.dashboard}>
           <div className={styles.mainColumn}>
-            <section className={styles.card} aria-labelledby="spotlight-title">
-              <header className={styles.cardHeader}>
-                <h2 id="spotlight-title">
-                  <CalendarIcon /> Upcoming Event Spotlight
-                </h2>
-                <Link href="/portal/events">
-                  View All Events <ArrowIcon />
-                </Link>
-              </header>
-
-              <div className={styles.spotlight}>
-                <div className={styles.poster}>
-                  <Image
-                    src={spotlightEvent.image}
-                    alt=""
-                    fill
-                    sizes="(max-width: 760px) 100vw, 360px"
-                  />
-                  <div className={styles.posterText}>
-                    <strong>{spotlightEvent.posterTitle}</strong>
-                    <span>{spotlightEvent.posterSubtitle}</span>
-                    <small>{spotlightEvent.posterSteps.join("  |  ")}</small>
-                  </div>
-                </div>
-
-                <div className={styles.spotlightBody}>
-                  <span className={styles.badge}>{spotlightEvent.label}</span>
-                  <h3>{spotlightEvent.title}</h3>
-                  <p>{spotlightEvent.description}</p>
-                  <ul className={styles.eventMeta}>
-                    <li>
-                      <CalendarIcon /> {spotlightEvent.date}
-                    </li>
-                    <li>
-                      <MapPinIcon /> {spotlightEvent.location}
-                    </li>
-                  </ul>
-                  <Link className={styles.emeraldButton} href={spotlightEvent.href}>
-                    View Event Details <ArrowIcon />
-                  </Link>
-                </div>
-              </div>
-            </section>
+            <EventSpotlight />
 
             <section className={styles.card} aria-labelledby="businesses-title">
               <header className={styles.cardHeader}>
@@ -181,6 +109,34 @@ export default function HomePage() {
               </div>
             </section>
 
+            <section className={styles.card} aria-labelledby="discussions-title">
+              <header className={styles.cardHeader}>
+                <h2 id="discussions-title">
+                  <ChatIcon /> Sanctuary — Recent Discussions
+                </h2>
+                <Link href="/portal/sanctuary">
+                  View Sanctuary <ArrowIcon />
+                </Link>
+              </header>
+
+              <ul className={styles.discussionList}>
+                {recentDiscussions.map((discussion) => (
+                  <li key={discussion.title}>
+                    <Image src={discussion.avatar} alt="" width={40} height={40} />
+                    <Link href="/portal/sanctuary">{discussion.title}</Link>
+                    <span>{discussion.category}</span>
+                    <span className={styles.discussionStat}>
+                      <HeartIcon /> {discussion.likes}
+                    </span>
+                    <span className={styles.discussionStat}>
+                      <ChatIcon /> {discussion.comments}
+                    </span>
+                    <time>{discussion.age}</time>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
             <section className={styles.card} aria-labelledby="resources-title">
               <header className={styles.cardHeader}>
                 <h2 id="resources-title">
@@ -207,6 +163,42 @@ export default function HomePage() {
           </div>
 
           <aside className={styles.sideColumn} aria-label="Community highlights">
+            <section className={styles.profileCard} aria-label="Your profile">
+              <div className={styles.profileIdentity}>
+                <Image src={memberProfile.avatar} alt="" width={72} height={72} />
+                <div>
+                  <h2>{memberProfile.name}</h2>
+                  <span>{memberProfile.badge}</span>
+                </div>
+              </div>
+
+              <div className={styles.profileProgress}>
+                <p>Profile Completion</p>
+                <div>
+                  <span aria-hidden="true"><i style={{ width: `${memberProfile.completion}%` }} /></span>
+                  <strong>{memberProfile.completion}%</strong>
+                </div>
+              </div>
+              <Link className={styles.profileLink} href="/dashboard/profile/edit">
+                Complete Your Profile <ArrowIcon />
+              </Link>
+
+              <h3>Your Activity</h3>
+              <ul className={styles.activityList}>
+                {memberProfile.activity.map((item) => {
+                  const ActivityIcon = activityIcons[item.icon];
+                  return (
+                    <li key={item.label}>
+                      <ActivityIcon /> {item.label} <strong>{item.value}</strong>
+                    </li>
+                  );
+                })}
+              </ul>
+              <Link className={styles.profileLink} href="/dashboard/profile/edit">
+                View My Profile <ArrowIcon />
+              </Link>
+            </section>
+
             <section className={`${styles.sideCard} ${styles.darkCard} ${styles.quoteCard}`}>
               <p className={styles.eyebrow}>Quote of the Day</p>
               <blockquote>“Stand firm in who you are, even when the world expects you to shrink.”</blockquote>
@@ -217,28 +209,14 @@ export default function HomePage() {
               <Image className={styles.sideFloral} src="/sanctuary/sanctuary-floral-corner.png" alt="" width={150} height={150} />
             </section>
 
-            <section className={`${styles.sideCard} ${styles.lightCard}`}>
-              <h2>
-                <CalendarIcon /> Promote Your Event
-              </h2>
-              <p>Share your events and workshops with a growing community of Muslim women.</p>
-              <Link className={styles.goldButton} href="/portal/events/submit">
-                List Your Event <ArrowIcon />
-              </Link>
-              <div className={styles.sideImage}>
-                <Image src="/resources/resource-journal.webp" alt="" fill sizes="150px" />
-              </div>
-            </section>
+            <PromoteEventCard />
 
-            <section className={`${styles.sideCard} ${styles.darkCard} ${styles.joinCard}`}>
-              <h2>
-                <UsersIcon /> Join the Community
-              </h2>
-              <p>Invite a sister to join and help grow our network. Together we create a stronger, kinder world.</p>
+            <section className={`${styles.sideCard} ${styles.memberCard}`}>
+              <h2>Become a<br />Business Member</h2>
+              <p>Get more visibility, connect with your ideal audience, and grow your impact.</p>
               <Link className={styles.goldButton} href="/portal/join-community">
-                Share with a Sister <ArrowIcon />
+                Learn More
               </Link>
-              <HeartIcon className={styles.joinHeart} />
             </section>
 
             <section className={`${styles.sideCard} ${styles.lightCard}`}>
@@ -257,15 +235,24 @@ export default function HomePage() {
         </div>
 
         <section className={styles.appBanner} aria-labelledby="app-title">
-          <div className={styles.appPhone} aria-hidden="true">
-            <Image src="/home/phone-welcome.png" alt="" width={680} height={1146} sizes="200px" />
-          </div>
           <div className={styles.appCopy}>
             <p>The Nothing But Beauty Portal App</p>
-            <h2 id="app-title">A Kinder World, In Your Hands</h2>
+            <h2 id="app-title">A Sisterhood In Your Hands</h2>
             <p>
-              Stay connected to events, women-led businesses, resources and a global sisterhood — all in one place.
+              Download the app to stay connected to events, women-led businesses, trusted resources, and a growing
+              global sisterhood. Invite other sisters and help our community flourish together.
             </p>
+            <div className={styles.appActions}>
+              <FeedbackButton className={styles.goldButton} feedback="The app is coming soon." type="button">
+                Download the App <ArrowIcon />
+              </FeedbackButton>
+              <a
+                className={styles.inviteButton}
+                href="mailto:?subject=Join%20me%20on%20Nothing%20But%20Beauty%20Portal&body=Sister%2C%20I%20would%20love%20for%20you%20to%20join%20our%20community%20on%20Nothing%20But%20Beauty%20Portal."
+              >
+                <UsersIcon /> Invite a Sister
+              </a>
+            </div>
             <div className={styles.storeButtons}>
               <button type="button" title="Coming soon">
                 <Image className={styles.appleLogo} src="/auth/apple.png" alt="" width={18} height={23} />
@@ -292,11 +279,9 @@ export default function HomePage() {
             ))}
           </ul>
           <p className={styles.appScript} aria-hidden="true">
-            Download
+            Share the beauty.
             <br />
-            Share
-            <br />
-            Grow Together
+            Grow together.
           </p>
         </section>
       </main>

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Lato } from "next/font/google";
+import { Allura, Cormorant_Garamond, Lato } from "next/font/google";
 import "./globals.css";
 
 const displayFont = Cormorant_Garamond({
@@ -15,6 +15,12 @@ const bodyFont = Lato({
   weight: ["400", "700"],
 });
 
+const scriptFont = Allura({
+  variable: "--font-script",
+  subsets: ["latin"],
+  weight: "400",
+});
+
 export const metadata: Metadata = {
   title: "Nothing But Beauty Portal",
   description:
@@ -28,7 +34,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html data-scroll-behavior="smooth" lang="en" className={`${displayFont.variable} ${bodyFont.variable}`}>
+    <html data-scroll-behavior="smooth" lang="en" className={`${displayFont.variable} ${bodyFont.variable} ${scriptFont.variable}`}>
       <body>{children}</body>
     </html>
   );

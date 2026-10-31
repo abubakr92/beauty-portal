@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import ResourcesHero from "../_components/ResourcesHero";
+import PageHero from "@/components/shared/PageHero";
 import ArchiveSubmissionForm from "./ArchiveSubmissionForm";
 import styles from "./page.module.css";
 
@@ -34,8 +34,7 @@ function UploadField({ id, title, recommendation }: { id: string; title: string;
 export default function SubmitArchivePage() {
   return (
     <main className={styles.page}>
-      <ResourcesHero
-        compact
+      <PageHero
         eyebrow="Share Your Knowledge · Inspire More Women"
         title={<>Submit Your<br />Archive</>}
         description="Share lectures, workshops, PDFs and audio with the community."

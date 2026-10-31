@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState, type FormEvent } from "react";
+import { events, upcomingEvents } from "../data";
 import styles from "../page.module.css";
 
 function LocationIcon() {
@@ -38,7 +39,7 @@ export default function EventsSearchPanel() {
         <span className={styles.visuallyHidden}>Location</span>
         <select name="location" onChange={(event) => setLocation(event.target.value)} value={location}>
           <option value="all">All Locations</option>
-          <option value="Islamabad">Islamabad, PK</option>
+          {[...new Set(events.map((event) => event.location))].map((eventLocation) => <option key={eventLocation} value={eventLocation}>{eventLocation}</option>)}
           <option value="Online">Online</option>
         </select>
       </label>
@@ -48,9 +49,7 @@ export default function EventsSearchPanel() {
         <span className={styles.visuallyHidden}>Date</span>
         <select name="date" onChange={(event) => setDate(event.target.value)} value={date}>
           <option value="all">All Dates</option>
-          <option value="24">August 24</option>
-          <option value="25">August 25</option>
-          <option value="31">August 31</option>
+          {upcomingEvents.map((event) => <option key={event.id} value={event.date}>{event.dateLabel}</option>)}
         </select>
       </label>
 

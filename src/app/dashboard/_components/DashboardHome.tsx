@@ -20,7 +20,7 @@ export default function DashboardHome({ muted = false }: DashboardHomeProps) {
     <main className={`${styles.dashboardHome} ${muted ? styles.mutedDashboard : ""}`}>
       <section className={styles.dashboardHero}>
         <div className={styles.heroCopy}>
-          <p>Assalam o Alaikum,</p>
+          <p>As-salamu alaykum,</p>
           <h1>Sister {currentBusiness.ownerName}</h1>
           <span>Welcome back to your dashboard.</span>
 
@@ -44,11 +44,6 @@ export default function DashboardHome({ muted = false }: DashboardHomeProps) {
       </section>
 
       <section className={styles.dashboardPanel}>
-        <div className={styles.hostingNotice}>
-          <Image src="/shared/info.svg" alt="" width={24} height={24} />
-          <span>This system is hosted on external platforms such as Google Drive, Dropbox, or other external locations.</span>
-        </div>
-
         <div className={styles.dashboardGrid}>
           <div className={styles.dashboardPrimary}>
             <section className={styles.profileOverview}>
@@ -89,7 +84,12 @@ export default function DashboardHome({ muted = false }: DashboardHomeProps) {
             <section className={styles.quickSection}>
               <h2>Quick CTA</h2>
               <div className={styles.quickActions}>
-                {quickActions.map((action) => (
+                {quickActions.map((action) => action.external ? (
+                  <a key={action.label} href={action.href} target="_blank" rel="noreferrer">
+                    <Image src={action.icon} alt="" width={32} height={32} />
+                    <span>{action.label}</span>
+                  </a>
+                ) : (
                   <Link key={action.label} href={action.href}>
                     <Image src={action.icon} alt="" width={32} height={32} />
                     <span>{action.label}</span>
@@ -112,7 +112,7 @@ export default function DashboardHome({ muted = false }: DashboardHomeProps) {
               <small>Complete your profile to get more visibility</small>
             </Link>
 
-            <section className={styles.activityCard} id="reviews">
+            <section className={styles.activityCard}>
               <h2>Recent Activity</h2>
               <div>
                 {recentActivity.map((activity) => (

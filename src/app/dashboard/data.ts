@@ -9,6 +9,7 @@ export type BusinessProfile = {
   location: string;
   category: string;
   profileCompletion: number;
+  googleReviewUrl: string;
 };
 
 export const currentBusiness: BusinessProfile = {
@@ -20,6 +21,7 @@ export const currentBusiness: BusinessProfile = {
   location: "Mississauga, ON",
   category: "Modest Fashion",
   profileCompletion: 78,
+  googleReviewUrl: "https://www.google.com/search?q=Hijab+Beautique+Mississauga+reviews",
 };
 
 export const membershipThemes = {
@@ -42,12 +44,19 @@ export const dashboardMetrics = [
   { value: "12", label: "Reviews" },
 ];
 
-export const quickActions = [
+type QuickAction = {
+  label: string;
+  href: string;
+  icon: string;
+  external?: boolean;
+};
+
+export const quickActions: QuickAction[] = [
   { label: "Edit Profile", href: "/dashboard/profile/edit", icon: "/dashboard/shared/edit-profile.svg" },
   { label: "My Listings / Services", href: "/dashboard/services/new", icon: "/dashboard/shared/manage-services.svg" },
   { label: "Photos and Gallery", href: "/dashboard/profile/gallery", icon: "/dashboard/shared/gallery.svg" },
   { label: "Insights", href: "/dashboard/analytics", icon: "/dashboard/shared/analytics.svg" },
-  { label: "Reviews", href: "/dashboard#reviews", icon: "/dashboard/shared/reviews.svg" },
+  { label: "Reviews", href: currentBusiness.googleReviewUrl, icon: "/dashboard/shared/reviews.svg", external: true },
   { label: "Messages", href: "/dashboard/messages", icon: "/dashboard/shared/messages.svg" },
   { label: "Saved Items", href: "/dashboard/saved", icon: "/dashboard/shared/saved-items.svg" },
 ];

@@ -13,7 +13,7 @@ type AuthFieldProps = {
   optional?: boolean;
   placeholder: string;
   required?: boolean;
-  type?: "email" | "password" | "text";
+  type?: "date" | "email" | "password" | "text";
 };
 
 function FieldIcon({ icon }: { icon: IconName }) {
@@ -82,18 +82,19 @@ type AuthSelectProps = {
   icon?: IconName;
   label: string;
   name: string;
+  onChange?: (value: string) => void;
   optional?: boolean;
   placeholder: string;
   options: readonly string[];
 };
 
-export function AuthSelect({ icon, label, name, optional, options, placeholder }: AuthSelectProps) {
+export function AuthSelect({ icon, label, name, onChange, optional, options, placeholder }: AuthSelectProps) {
   return (
     <label className={styles.field}>
       <span className={styles.fieldLabel}>{label} {optional && <small>(optional)</small>}</span>
       <span className={styles.control}>
         {icon && <FieldIcon icon={icon} />}
-        <select name={name} defaultValue="" required={!optional}>
+        <select name={name} defaultValue="" onChange={(event) => onChange?.(event.target.value)} required={!optional}>
           <option value="" disabled>{placeholder}</option>
           {options.map((option) => <option key={option}>{option}</option>)}
         </select>

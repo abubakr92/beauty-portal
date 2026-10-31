@@ -15,8 +15,7 @@
 
 /* Buttons */
 
-.goldButton,
-.emeraldButton {
+.goldButton {
   display: inline-flex;
   min-height: 46px;
   align-items: center;
@@ -38,25 +37,17 @@
   box-shadow: 0 8px 18px rgba(150, 105, 45, 0.22);
 }
 
-.emeraldButton {
-  background: #0a4535;
-  color: #fffaf1;
-}
-
-.goldButton svg,
-.emeraldButton svg {
+.goldButton svg {
   width: 18px;
   height: 18px;
 }
 
-.goldButton:hover,
-.emeraldButton:hover {
+.goldButton:hover {
   transform: translateY(-2px);
   filter: brightness(1.05);
 }
 
 .goldButton:focus-visible,
-.emeraldButton:focus-visible,
 .page a:focus-visible,
 .page button:focus-visible {
   outline: 2px solid var(--gold-500);
@@ -76,37 +67,35 @@
 
 .hero {
   position: relative;
-  display: grid;
-  min-height: 420px;
-  grid-template-columns: minmax(280px, 0.9fr) minmax(320px, 1.3fr) minmax(180px, 0.6fr);
+  display: flex;
+  aspect-ratio: 2048 / 684;
   align-items: center;
-  gap: 24px;
-  padding: 48px var(--gutter) 40px;
-  background:
-    linear-gradient(90deg, rgba(251, 246, 238, 0.94) 0%, rgba(251, 246, 238, 0.82) 26%, rgba(251, 246, 238, 0) 48%),
-    radial-gradient(ellipse 22% 38% at 88% 34%, rgba(251, 246, 238, 0.85), transparent),
-    #f4eadb url("/home/hero-marble-floral.png") center 70% / cover no-repeat;
+  padding-left: 11%;
+  background: #0b3a2c url("/home/hero-banner.webp") left center / cover no-repeat;
   border-bottom: 1px solid var(--card-border);
+  color: #fffaf1;
 }
 
 .heroCopy {
   position: relative;
   z-index: 2;
+  width: 26%;
+  min-width: 300px;
 }
 
 .greeting {
   margin: 0;
   font-family: var(--font-display), Georgia, serif;
-  font-size: clamp(24px, 2.2vw, 32px);
+  font-size: clamp(22px, 2vw, 34px);
   font-weight: 500;
 }
 
 .heroCopy h1 {
   margin: 0;
-  color: #9a6f35;
+  color: #fff4e2;
   font-family: var(--font-display), Georgia, serif;
-  font-size: clamp(56px, 6vw, 84px);
-  font-weight: 500;
+  font-size: clamp(54px, 6vw, 104px);
+  font-weight: 600;
   line-height: 1;
 }
 
@@ -115,28 +104,28 @@
   width: 0.42em;
   height: 0.42em;
   vertical-align: 0.12em;
+  color: var(--gold-300);
   stroke-width: 1.4;
 }
 
 .heroCopy h1 span {
   display: block;
   margin-top: 8px;
-  color: #8a6534;
-  font-size: clamp(24px, 2.3vw, 32px);
+  color: #fff4e2;
+  font-size: clamp(22px, 2.3vw, 40px);
 }
 
 .heroText {
-  max-width: 340px;
-  margin: 18px 0 26px;
-  color: #3e4b44;
-  font-size: 15px;
-  line-height: 1.55;
+  margin: 14px 0 0;
+  color: #f6ecdc;
+  font-size: clamp(14px, 1.2vw, 20px);
+  line-height: 1.5;
 }
 
 .heroDevices {
   position: relative;
-  display: flex;
-  height: 360px;
+  display: none;
+  height: 300px;
   align-items: flex-end;
   justify-content: center;
 }
@@ -148,7 +137,7 @@
 }
 
 .backPhone {
-  width: 170px;
+  width: 130px;
   margin-right: -40px;
   transform: rotate(-8deg) translateY(-10px);
 }
@@ -156,95 +145,26 @@
 .frontPhone {
   position: relative;
   z-index: 1;
-  width: 230px;
+  width: 180px;
 }
 
 .heroQuote {
-  position: relative;
+  position: absolute;
   z-index: 2;
-  display: grid;
-  justify-items: center;
-  gap: 10px;
+  top: 37%;
+  left: 76%;
+  width: 18%;
   margin: 0;
-  color: #3a4a42;
+  color: #1c4034;
   font-family: var(--font-display), Georgia, serif;
-  font-size: clamp(20px, 1.8vw, 26px);
+  font-size: clamp(17px, 1.75vw, 30px);
   font-style: italic;
-  line-height: 1.25;
+  font-weight: 500;
+  line-height: 1.22;
   text-align: center;
-}
-
-.heroQuote svg {
-  width: 24px;
-  height: 24px;
-  color: var(--gold-500);
 }
 
 /* Mission strip */
-
-.mission {
-  display: grid;
-  grid-template-columns: auto minmax(220px, 300px) minmax(260px, 1fr) minmax(0, 440px);
-  align-items: center;
-  gap: 28px;
-  padding: 24px var(--gutter);
-  border-bottom: 1px solid var(--card-border);
-  background: #fbf6ee;
-}
-
-.missionFloral {
-  width: 80px;
-  height: auto;
-}
-
-.missionHeading h2 {
-  margin: 6px 0 0;
-  font-family: var(--font-display), Georgia, serif;
-  font-size: clamp(26px, 2.3vw, 32px);
-  font-weight: 500;
-  line-height: 1.05;
-}
-
-.missionText {
-  max-width: 520px;
-  margin: 0;
-  padding-left: 28px;
-  border-left: 1px solid #d6ab68;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-.pillars {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(78px, 1fr));
-  margin: 0;
-  padding: 10px 0;
-  border: 1px solid var(--card-border);
-  border-radius: 12px;
-  background: var(--card-bg);
-  list-style: none;
-}
-
-.pillars li {
-  display: grid;
-  justify-items: center;
-  gap: 8px;
-  padding: 4px 14px;
-  color: #4b5a52;
-  font-size: 12px;
-  text-align: center;
-}
-
-.pillars li + li {
-  border-left: 1px solid var(--card-border);
-}
-
-.pillars svg {
-  width: 30px;
-  height: 30px;
-  color: var(--gold-500);
-}
 
 /* Dashboard grid */
 
@@ -319,121 +239,6 @@
 }
 
 /* Event spotlight */
-
-.spotlight {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: 24px;
-}
-
-.poster {
-  position: relative;
-  min-height: 250px;
-  overflow: hidden;
-  border-radius: 10px;
-}
-
-.poster img {
-  object-fit: cover;
-}
-
-.poster::after {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(20, 16, 10, 0.05), rgba(252, 245, 232, 0.82) 62%);
-  content: "";
-}
-
-.posterText {
-  position: absolute;
-  inset: 0 18px 0 auto;
-  z-index: 1;
-  display: grid;
-  width: 60%;
-  align-content: center;
-  justify-items: center;
-  gap: 8px;
-  color: #2a2418;
-  text-align: center;
-}
-
-.posterText strong {
-  font-family: var(--font-display), Georgia, serif;
-  font-size: clamp(30px, 3vw, 40px);
-  font-style: italic;
-  font-weight: 600;
-  line-height: 0.95;
-}
-
-.posterText span {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.posterText small {
-  color: #6d5734;
-  font-size: 12px;
-  white-space: pre;
-}
-
-.spotlightBody {
-  display: grid;
-  align-content: center;
-  justify-items: start;
-  gap: 12px;
-  padding: 18px;
-  border: 1px solid var(--card-border);
-  border-radius: 10px;
-}
-
-.badge {
-  border-radius: 999px;
-  padding: 4px 10px;
-  background: #f3e6cf;
-  color: #8a6534;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.spotlightBody h3 {
-  margin: 0;
-  font-family: var(--font-display), Georgia, serif;
-  font-size: clamp(24px, 2.1vw, 28px);
-  font-weight: 500;
-  line-height: 1.1;
-}
-
-.spotlightBody p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.55;
-}
-
-.eventMeta {
-  display: grid;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  font-size: 14px;
-  list-style: none;
-}
-
-.eventMeta li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.eventMeta svg {
-  width: 18px;
-  height: 18px;
-  color: var(--emerald-900);
-}
 
 /* Business + resource tiles */
 
@@ -541,7 +346,189 @@
   color: var(--gold-500);
 }
 
+/* Sanctuary discussions */
+
+.discussionList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.discussionList li {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 130px 52px 52px 54px;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.discussionList li + li {
+  border-top: 1px solid var(--card-border);
+}
+
+.discussionList img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.discussionList a {
+  color: var(--ink);
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.discussionList a:hover {
+  color: var(--gold-500);
+}
+
+.discussionStat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.discussionStat svg {
+  width: 17px;
+  height: 17px;
+  color: var(--gold-500);
+}
+
 /* Side column */
+
+.profileCard {
+  padding: 22px;
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  background: var(--card-bg);
+  box-shadow: 0 10px 30px rgba(72, 52, 22, 0.05);
+}
+
+.profileIdentity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.profileIdentity img {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profileIdentity h2 {
+  margin: 0 0 6px;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+.profileIdentity span {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 4px 12px;
+  background: #f3e6cf;
+  color: #6b4d22;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.profileProgress {
+  margin-top: 16px;
+}
+
+.profileProgress p {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.profileProgress div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.profileProgress span {
+  height: 8px;
+  flex: 1;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #efe3cf;
+}
+
+.profileProgress i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--emerald-900);
+}
+
+.profileProgress strong {
+  font-size: 13px;
+}
+
+.profileLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+  color: #8a6534;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.profileLink svg {
+  width: 16px;
+  height: 16px;
+}
+
+.profileCard h3 {
+  margin: 18px 0 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--card-border);
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.activityList {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+  list-style: none;
+}
+
+.activityList li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.activityList svg {
+  width: 18px;
+  height: 18px;
+}
+
+.activityList strong {
+  min-width: 36px;
+  margin-left: auto;
+  border: 1px solid var(--card-border);
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-size: 13px;
+  text-align: center;
+}
 
 .sideCard {
   position: relative;
@@ -578,6 +565,23 @@
 
 .darkCard h2 svg {
   color: var(--gold-300);
+}
+
+.memberCard {
+  align-content: start;
+  min-height: 250px;
+  border: 1px solid rgba(214, 171, 104, 0.45);
+  background: #1f3a2c url("/home/card-business-member.webp") right bottom / cover no-repeat;
+  color: #fffaf1;
+}
+
+.memberCard h2 {
+  display: block;
+  color: var(--gold-300);
+}
+
+.memberCard p {
+  max-width: 54%;
 }
 
 .lightCard {
@@ -630,72 +634,85 @@
   object-fit: cover;
 }
 
-.joinHeart {
-  position: absolute;
-  right: 18px;
-  bottom: 18px;
-  width: 96px;
-  height: 96px;
-  color: var(--gold-400);
-  stroke-width: 0.8;
-  opacity: 0.7;
-}
-
 /* App banner */
 
 .appBanner {
   position: relative;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1.3fr) minmax(0, 1fr) auto;
+  display: flex;
+  aspect-ratio: 2048 / 683;
   align-items: center;
-  gap: 32px;
   margin-top: 40px;
-  padding: 26px var(--gutter);
+  padding-left: 29%;
   border-block: 1px solid rgba(214, 171, 104, 0.45);
-  background:
-    linear-gradient(90deg, rgba(4, 40, 31, 0.92) 0%, rgba(4, 40, 31, 0.78) 55%, rgba(4, 40, 31, 0.35) 100%),
-    #073c30 url("/shared/marble-floral-background.webp") center / cover;
+  background: #0a3327 url("/home/app-banner.webp") center / cover no-repeat;
   color: #f6e7cf;
 }
 
-.appPhone {
-  width: 150px;
-  margin-block: -50px -26px;
-}
-
-.appPhone img {
-  width: 100%;
-  height: auto;
-  filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.35));
+.appCopy {
+  width: 58%;
 }
 
 .appCopy > p:first-child {
   margin: 0;
   font-family: var(--font-display), Georgia, serif;
-  font-size: 20px;
+  font-size: clamp(17px, 1.5vw, 26px);
 }
 
 .appCopy h2 {
-  margin: 4px 0 10px;
+  margin: 2px 0 8px;
   color: var(--gold-300);
   font-family: var(--font-display), Georgia, serif;
-  font-size: clamp(28px, 2.6vw, 36px);
+  font-size: clamp(30px, 3.4vw, 60px);
   font-weight: 500;
   line-height: 1.05;
 }
 
 .appCopy > p:nth-of-type(2) {
-  max-width: 420px;
   margin: 0;
-  font-size: 14px;
+  font-size: clamp(13px, 1.1vw, 18px);
   line-height: 1.5;
+}
+
+.appActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.appActions .goldButton {
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.inviteButton {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--gold-400);
+  border-radius: 999px;
+  padding-inline: 24px;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 17px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.inviteButton:hover {
+  background: rgba(214, 171, 104, 0.2);
+}
+
+.inviteButton svg {
+  width: 20px;
+  height: 20px;
 }
 
 .storeButtons {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 18px;
+  margin-top: 12px;
 }
 
 .storeButtons button {
@@ -729,7 +746,11 @@
 }
 
 .appFeatures {
+  position: absolute;
+  right: 13%;
+  bottom: 9%;
   display: grid;
+  width: 33%;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
   margin: 0;
@@ -751,48 +772,39 @@
 }
 
 .appScript {
+  position: absolute;
+  top: 34%;
+  right: 4%;
   margin: 0;
   color: var(--gold-300);
-  font-family: var(--font-display), Georgia, serif;
-  font-size: 26px;
-  font-style: italic;
+  font-family: var(--font-script), cursive;
+  font-size: clamp(24px, 2.6vw, 44px);
   line-height: 1.1;
-  transform: rotate(-8deg);
+  transform: rotate(-6deg);
 }
 
 /* Responsive */
 
 @media (max-width: 1180px) {
-  .hero {
-    grid-template-columns: minmax(260px, 1fr) minmax(280px, 1.2fr);
-  }
-
-  .heroQuote {
+  .appScript {
     display: none;
-  }
-
-  .mission {
-    grid-template-columns: auto 1fr;
-  }
-
-  .missionText {
-    max-width: none;
-  }
-
-  .pillars {
-    grid-column: 1 / -1;
   }
 
   .appBanner {
-    grid-template-columns: auto 1fr;
+    display: block;
+    aspect-ratio: auto;
+    padding-block: 28px;
+    padding-right: 24px;
+  }
+
+  .appCopy {
+    width: 100%;
   }
 
   .appFeatures {
-    grid-column: 1 / -1;
-  }
-
-  .appScript {
-    display: none;
+    position: static;
+    width: 100%;
+    margin-top: 18px;
   }
 }
 
@@ -806,65 +818,50 @@
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .hero {
-    grid-template-columns: 1fr;
-    padding-top: 32px;
+    display: grid;
+    background: #0b3a2c url("/shared/marble-background.webp") top center / cover no-repeat;
+    aspect-ratio: auto;
+    gap: 20px;
+    padding: 32px 20px 0;
     text-align: center;
   }
 
-  .heroText {
-    margin-inline: auto;
+  .heroCopy {
+    width: 100%;
+    min-width: 0;
   }
 
   .heroDevices {
-    height: 300px;
+    display: flex;
+    overflow: hidden;
   }
 
-  .frontPhone {
-    width: 180px;
-  }
-
-  .backPhone {
-    width: 130px;
-  }
-
-  .hero {
-    background:
-      linear-gradient(180deg, rgba(251, 246, 238, 0.9) 0%, rgba(251, 246, 238, 0.7) 45%, rgba(251, 246, 238, 0.1) 100%),
-      #f4eadb url("/home/hero-marble-floral.png") center / cover no-repeat;
-  }
-
-  .mission {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-
-  .missionFloral {
+  .heroQuote {
     display: none;
   }
+}
 
-  .missionText {
-    padding: 16px 0 0;
-    border-top: 1px solid #d6ab68;
-    border-left: 0;
+@media (max-width: 760px) {
+  .discussionList li {
+    grid-template-columns: 40px minmax(0, 1fr) auto auto;
   }
 
-  .pillars {
-    grid-template-columns: repeat(2, 1fr);
-    row-gap: 16px;
+  .discussionList a {
+    grid-column: 2 / -1;
   }
 
-  .pillars li:nth-child(3) {
-    border-left: 0;
+  .discussionList li > span:first-of-type {
+    grid-column: 2;
+  }
+
+  .discussionList time {
+    display: none;
   }
 
   .card {
     padding: 16px;
-  }
-
-  .spotlight {
-    grid-template-columns: 1fr;
   }
 
   .tileGrid {
@@ -876,18 +873,12 @@
   }
 
   .appBanner {
-    grid-template-columns: 1fr;
+    padding-inline: 18px;
+    background-position: 62% center;
     text-align: center;
   }
 
-  .appPhone {
-    display: none;
-  }
-
-  .appCopy > p:nth-of-type(2) {
-    margin-inline: auto;
-  }
-
+  .appActions,
   .storeButtons {
     justify-content: center;
   }
@@ -905,7 +896,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .goldButton,
-  .emeraldButton,
   .businessTile,
   .resourceTile,
   .cardHeader a svg {

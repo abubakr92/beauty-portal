@@ -61,11 +61,4 @@ export const membershipPlans = [
   },
 ] as const;
 
-export const communityValues = [
-  ["/join-community/value-faith.svg", "Values-Aligned", "A community built with shared values in mind."],
-  ["/join-community/value-woman.svg", "Women-Focused", "Created to support women-led businesses and the women who discover them."],
-  ["/join-community/value-purpose.svg", "Community-Driven", "Built around meaningful connection, discovery, and support."],
-  ["/join-community/value-global.svg", "Designed for Growth", "Business tools and opportunities created to help strengthen your visibility."],
-] as const;
-
 export type MembershipPlan = (typeof membershipPlans)[number];

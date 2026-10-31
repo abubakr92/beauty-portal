@@ -87,6 +87,7 @@ export default function EditProfileForm() {
               <textarea defaultValue="Hidayah Beauty is a women-led beauty studio dedicated to helping you look and feel your best. We use high-quality, halal products and offer personalized services for every occasion." />
             </label>
             <Field label="Website (Optional)" defaultValue="www.saraboutique.com" />
+            <Field label="Google Review Link" defaultValue="" type="url" />
             <label className={styles.field}>
               <span className={styles.socialLabel}>Instagram (Optional) <button disabled={additionalSocials.length === 3} onClick={() => setAdditionalSocials((current) => [...current, ["Facebook", "LinkedIn", "TikTok"][current.length]])} type="button">{additionalSocials.length === 3 ? "All socials added" : "Add more socials"}</button></span>
               <input defaultValue="@saraboutique" />

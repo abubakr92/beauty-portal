@@ -107,19 +107,6 @@
   background: #f8f0e4;
 }
 
-.hostingNotice {
-  display: flex;
-  width: min(620px, 100%);
-  min-height: 48px;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 14px;
-  border: 1px solid #ebd6b8;
-  border-radius: 10px;
-  color: #56514b;
-  font-size: 13px;
-}
-
 .dashboardGrid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 335px;
@@ -476,10 +463,6 @@
   .dashboardPanel {
     width: calc(100% - 20px);
     padding: 12px;
-  }
-
-  .hostingNotice {
-    align-items: flex-start;
   }
 
   .profileIdentity {

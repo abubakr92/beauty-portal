@@ -3,10 +3,10 @@
   overflow-x: hidden;
   padding-bottom: 28px;
   background-color: #073b31;
-  background-image: url("/shared/marble-floral-background.webp"), url("/shared/marble-background.webp");
-  background-position: top center, top center;
-  background-size: 100% auto, 100% auto;
-  background-repeat: no-repeat, repeat-y;
+  background-image: url("/shared/marble-background.webp");
+  background-position: top center;
+  background-size: 100% auto;
+  background-repeat: repeat-y;
 }
 
 .formShell {

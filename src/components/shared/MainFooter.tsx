@@ -37,10 +37,10 @@ export default function MainFooter() {
           <LegalModalLink document="terms">Terms of Service</LegalModalLink>
         </div>
 
-        <div className={styles.reminder}>
-          <h2>Quranic Reminder</h2>
-          <p>“And say, ‘My Lord, increase me in knowledge.’”</p>
-          <span>Quran 20:114</span>
+        <div className={styles.contact}>
+          <h2>Get in Touch</h2>
+          <p>Have a question or an idea? We&apos;d love to hear from you.</p>
+          <Link href="/portal/about#inquiry">Contact Us</Link>
         </div>
       </div>
       <p className={styles.copyright}>© 2025 Nothing But Beauty Portal. All rights reserved.</p>

@@ -3,14 +3,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState, type FormEvent } from "react";
-import ResourcesHero from "./_components/ResourcesHero";
+import PageHero from "@/components/shared/PageHero";
 import {
-  formatCounts,
+  resourceFormats,
   type LibraryResource,
   libraryResources,
   popularTopics,
   recentlyAdded,
-  resourceTabs,
   scholarCollections,
 } from "./data";
 import styles from "./page.module.css";
@@ -43,7 +42,6 @@ function ResourceRow({ resource }: { resource: LibraryResource }) {
 export default function ResourcesPage() {
   const [query, setQuery] = useState("");
   const [filters, setFilters] = useState({ scholar: "", topic: "", format: "", language: "", year: "", collection: "" });
-  const [sort, setSort] = useState("newest");
   const [visibleCount, setVisibleCount] = useState(3);
 
   const filteredResources = useMemo(() => {
@@ -57,8 +55,8 @@ export default function ResourcesPage() {
         && (!filters.language || resource.language === filters.language)
         && (!filters.year || resource.date.startsWith(filters.year))
         && (!filters.collection || resource.collection === filters.collection);
-    }).sort((first, second) => sort === "oldest" ? first.date.localeCompare(second.date) : second.date.localeCompare(first.date));
-  }, [filters, query, sort]);
+    }).sort((first, second) => second.date.localeCompare(first.date));
+  }, [filters, query]);
 
   function updateFilter(name: keyof typeof filters, value: string) {
     setFilters((current) => ({ ...current, [name]: value }));
@@ -76,16 +74,16 @@ export default function ResourcesPage() {
 
   return (
     <main className={styles.page}>
-      <ResourcesHero
-        eyebrow="Knowledge . Preserved . Shared."
-        title={<>Resource Library &amp;<br />Scholar Archives</>}
-        description={<>A virtual library where women scholars organize and share their lectures,<br className={styles.desktopBreak} /> workshops, slides, PDFs, and audio recordings through their own external storage<br className={styles.desktopBreak} /> links for easy access and lasting benefit.</>}
+      <PageHero
+        eyebrow="LEARN. PRESERVE. SHARE."
+        title="Resources & Scholar Archives"
+        description="Explore trusted knowledge, lectures, archives, and resources created to support faith, learning, and growth."
       />
 
       <section className={styles.libraryShell} aria-label="Resource library">
         <div className={styles.notice}>
           <Image src="/shared/info.svg" alt="" width={24} height={24} />
-          <p>These resources are hosted on external platforms such as Google Drive, Dropbox, or other external locations.</p>
+          <p>Resources may open on trusted external platforms such as Google Drive or Dropbox.</p>
         </div>
 
         <form className={styles.searchPanel} onSubmit={(event: FormEvent<HTMLFormElement>) => { event.preventDefault(); setVisibleCount(3); document.getElementById("resource-list")?.scrollIntoView({ behavior: "smooth" }); }}>
@@ -127,14 +125,7 @@ export default function ResourcesPage() {
               </div>
             </section>
 
-            <nav className={styles.tabs} aria-label="Resource formats">
-              {resourceTabs.map((tab) => <button aria-pressed={filters.format === tab} className={filters.format === tab ? styles.activeTab : undefined} onClick={() => updateFilter("format", filters.format === tab ? "" : tab)} type="button" key={tab}>{tab}</button>)}
-            </nav>
-
             <section id="resource-list" className={styles.resourceList} aria-label="Resources">
-              <div className={styles.tableHeader} aria-hidden="true">
-                <span>Preview</span><span>Resource, Scholar &amp; Theme</span><span>Details</span><span>Format</span><span>Date</span><span>Language</span><span>Source</span><span>Action</span>
-              </div>
               <div className={styles.rows}>{filteredResources.slice(0, visibleCount).map((resource) => <ResourceRow resource={resource} key={resource.id} />)}</div>
               {!filteredResources.length && <p className={styles.emptyResources}>No resources match the selected filters.</p>}
             </section>
@@ -144,11 +135,6 @@ export default function ResourcesPage() {
           </div>
 
           <aside className={styles.sidebar} aria-label="Resource filters and highlights">
-            <label className={styles.sortField}>
-              <span className={styles.visuallyHidden}>Sort resources</span>
-              <select onChange={(event) => setSort(event.target.value)} value={sort}><option value="newest">Newest Added</option><option value="oldest">Oldest Added</option></select>
-            </label>
-
             <section className={styles.sidebarCard}>
               <h2>Popular Themes</h2>
               <div className={styles.topicCloud}>{popularTopics.map((topic) => <button aria-pressed={filters.topic === topic} onClick={() => updateFilter("topic", topic)} type="button" key={topic}>{topic}</button>)}</div>
@@ -156,7 +142,7 @@ export default function ResourcesPage() {
 
             <section className={styles.sidebarCard}>
               <h2>Browse by Format</h2>
-              <ul>{formatCounts.map(([label, count]) => <li key={label}><button aria-pressed={filters.format === label} onClick={() => updateFilter("format", label)} type="button"><span>{label}</span><strong>{count}</strong></button></li>)}</ul>
+              <ul>{resourceFormats.map((label) => <li key={label}><button aria-pressed={filters.format === label} onClick={() => updateFilter("format", label)} type="button"><span>{label}</span></button></li>)}</ul>
               <button className={styles.sidebarLink} onClick={() => updateFilter("format", "")} type="button">View All Formats</button>
             </section>
 
@@ -170,8 +156,8 @@ export default function ResourcesPage() {
         <section className={styles.submitBanner}>
           <Image src="/resources/archive-cta.webp" alt="" fill sizes="1352px" />
           <div>
-            <h2>Share Your Scholar Archive</h2>
-            <p>Share your lectures, PDFs, workshops, and recordings with the community by linking your<br className={styles.desktopBreak} /> Google Drive, Dropbox, or external folders.</p>
+            <h2>Help Preserve Beneficial Knowledge</h2>
+            <p>Are you a scholar, speaker, educator, or community contributor? Share your lectures, workshops, PDFs, recordings, or educational materials with the Nothing But Beauty Portal community.</p>
           </div>
           <Link href="/portal/resources/submit">Submit Your Archive <Image src="/resources/arrow-up-right.svg" alt="" width={8} height={8} /></Link>
         </section>

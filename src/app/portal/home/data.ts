@@ -1,25 +1,52 @@
 export const memberName = "Amina";
 
-export const missionPillars = [
-  { label: "Faith Rooted", icon: "leaf" },
-  { label: "Women Empowered", icon: "users" },
-  { label: "Communities Connected", icon: "heart" },
-  { label: "A Kinder Tomorrow", icon: "globe" },
-] as const;
+export const memberProfile = {
+  name: `Sister ${memberName}`,
+  badge: "Founding Member",
+  avatar: "/shared/avatar-sister-amina.png",
+  completion: 80,
+  activity: [
+    { label: "Comments", value: 8, icon: "chat" },
+    { label: "Likes Received", value: 24, icon: "heart" },
+    { label: "Saved Posts", value: 15, icon: "bookmark" },
+    { label: "Discussions Started", value: 3, icon: "chat" },
+  ],
+} as const;
 
-export const spotlightEvent = {
-  href: "/portal/events/vision-purpose-workshop",
-  image: "/events/vision-purpose.png",
-  label: "Featured Event",
-  title: "Sisterhood & Purpose Vision Board Workshop",
-  description:
-    "Join us for a meaningful evening of reflection, intention setting, and sisterhood. Let's create a brighter tomorrow together.",
-  date: "Sat, Nov 16, 2024",
-  location: "Toronto, ON",
-  posterTitle: "Sisterhood & Purpose",
-  posterSubtitle: "A Vision Board Workshop",
-  posterSteps: ["Reflect", "Plan", "Grow"],
-};
+export const recentDiscussions = [
+  {
+    title: "How do I stay consistent with my Deen during busy days?",
+    category: "Faith & Reflections",
+    likes: 32,
+    comments: 18,
+    age: "2h ago",
+    avatar: "/sanctuary/avatar-sister-noor.png",
+  },
+  {
+    title: "Balancing motherhood, work, and personal growth",
+    category: "Motherhood",
+    likes: 28,
+    comments: 14,
+    age: "4h ago",
+    avatar: "/sanctuary/avatar-sister-hana.png",
+  },
+  {
+    title: "Starting a business while trusting in Allah's plan",
+    category: "Business & Careers",
+    likes: 26,
+    comments: 11,
+    age: "6h ago",
+    avatar: "/shared/avatar-sister-amina.png",
+  },
+  {
+    title: "Recommended books for spiritual growth",
+    category: "Personal Growth",
+    likes: 19,
+    comments: 9,
+    age: "8h ago",
+    avatar: "/sanctuary/avatar-admin-welcome.png",
+  },
+];
 
 export const nearbyBusinesses = [
   {

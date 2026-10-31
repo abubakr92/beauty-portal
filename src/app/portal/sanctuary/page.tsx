@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import PageHero from "@/components/shared/PageHero";
 import SanctuarySidebar from "./_components/SanctuarySidebar";
 import { pinnedPosts, sanctuaryCategories, sanctuaryPosts } from "./data";
 import styles from "./page.module.css";
@@ -93,28 +94,20 @@ export default function SanctuaryPage() {
 
   return (
     <main className={styles.page}>
-      <div className={styles.shell}>
-        <Image
-          className={styles.floralCorner}
-          src="/sanctuary/sanctuary-floral-corner.png"
-          alt=""
-          width={628}
-          height={628}
-          priority
-        />
-
-        <header className={styles.intro}>
-          <div>
-            <span className={styles.eyebrow}>REFLECT. CONNECT. BELONG.</span>
-            <h1>Sanctuary</h1>
-            <p>Where sisterhood finds a voice — a private space for honest conversations, shared experiences, thoughtful support, and meaningful connection.</p>
-          </div>
+      <PageHero
+        eyebrow="REFLECT. CONNECT. BELONG."
+        title="Sanctuary"
+        titleId="sanctuary-title"
+        description="A private space for honest conversations, shared experiences, thoughtful support, and meaningful connection."
+        aside={(
           <Link className={styles.createButton} href="/portal/sanctuary/new-post">
             <span aria-hidden="true">＋</span>
             Start a Discussion
           </Link>
-        </header>
+        )}
+      />
 
+      <div className={styles.shell}>
         <label className={styles.searchBox}><span>Search Sanctuary</span><div><span aria-hidden="true">⌕</span><input onChange={(event) => setQuery(event.target.value)} placeholder="Search discussions, topics, or keywords..." type="search" value={query} /></div></label>
 
         <div className={styles.contentGrid}>

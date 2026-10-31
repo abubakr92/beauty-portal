@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import FeedbackButton from "@/components/shared/FeedbackButton";
+import PageHero from "@/components/shared/PageHero";
 import {
   businessListings,
   categoryFilters,
@@ -104,20 +105,20 @@ export default function BusinessDirectoryPage() {
 
   return (
     <main className={styles.page}>
-      <section className={styles.hero} aria-labelledby="directory-title">
-        <div className={styles.heroIntro}>
-          <p>FAITH. SISTERHOOD. PURPOSE.</p>
-          <h1 id="directory-title">Business Directory</h1>
-          <span>Discover women-owned businesses, services, and resources aligned with your values.</span>
-        </div>
-
-        <blockquote className={styles.heroQuote}>
-          <span className={styles.quoteMark}>“</span>
-          <p>The truthful and trustworthy merchant will be with the Prophets, the truthful, and the martyrs.</p>
-          <cite>— Jami&apos; at-Tirmidhi 1209</cite>
-          <span className={styles.quoteRule} aria-hidden="true">✦</span>
-        </blockquote>
-      </section>
+      <PageHero
+        eyebrow="DISCOVER. SUPPORT. GROW."
+        title="Business Directory"
+        titleId="directory-title"
+        description="Discover trusted women-led businesses, services, and professionals aligned with your values."
+        aside={(
+          <blockquote className={styles.heroQuote}>
+            <span className={styles.quoteMark}>“</span>
+            <p>The truthful and trustworthy merchant will be with the Prophets, the truthful, and the martyrs.</p>
+            <cite>— Jami&apos; at-Tirmidhi 1209</cite>
+            <span className={styles.quoteRule} aria-hidden="true">✦</span>
+          </blockquote>
+        )}
+      />
 
       <section className={styles.directoryShell} aria-label="Browse businesses">
         <div className={styles.directoryMain}>
@@ -128,20 +129,12 @@ export default function BusinessDirectoryPage() {
               <input name="query" onChange={(event) => setQuery(event.target.value)} value={query} type="search" placeholder="Search businesses, services, or keywords..." />
             </label>
 
-            <div className={styles.categoryPills} aria-label="Business categories">
-              {categoryFilters.map((categoryLabel, index) => (
-                <button aria-pressed={category === categoryLabel} className={category === categoryLabel ? styles.activePill : styles.categoryPill} key={`${categoryLabel}-${index}`} onClick={() => chooseCategory(categoryLabel)} type="button">
-                  {index === 0 && <Image src="/shared/icon-category-grid.svg" alt="" width={16} height={16} />}
-                  {categoryLabel}
-                </button>
-              ))}
-            </div>
-
             <div className={styles.selectFilters}>
-              <label>
+              <label className={styles.categorySelect}>
+                <Image src="/shared/icon-category-grid.svg" alt="" width={16} height={16} />
                 <span className={styles.visuallyHidden}>Category</span>
                 <select aria-label="Category" name="category" onChange={(event) => chooseCategory(event.target.value)} value={category}>
-                  {categoryFilters.filter((item, index) => categoryFilters.indexOf(item) === index).map((item) => <option key={item}>{item}</option>)}
+                  {categoryFilters.map((item) => <option key={item}>{item}</option>)}
                 </select>
               </label>
               <label>

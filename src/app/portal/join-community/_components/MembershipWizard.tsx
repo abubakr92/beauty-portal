@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import LegalModalLink from "@/components/shared/LegalModalLink";
 import { activateMembership, type MembershipTier } from "@/lib/membership";
-import { communityValues, membershipPlans } from "../data";
+import { membershipPlans } from "../data";
 import PhoneNumberField from "./PhoneNumberField";
 import styles from "../page.module.css";
 
@@ -154,7 +154,6 @@ export default function MembershipWizard() {
           </article>;
         })}</div>
         <aside className={styles.foundingOffer}><Image src="/join-community/icon-gift.svg" alt="" width={26} height={26} /><div><strong>Founding Business Offer</strong><p>Join at launch and receive a founding-member badge, bonus launch visibility, early access to community opportunities, and priority consideration for spotlights and feature campaigns.</p></div></aside>
-        <section className={styles.values} aria-label="Community values">{communityValues.map(([icon, title, copy]) => <article key={title}><Image src={icon} alt="" width={46} height={46} /><div><h3>{title}</h3><p>{copy}</p></div></article>)}</section>
         <button className={styles.primaryButton} onClick={continueFromPlan} type="button">Continue with {selectedPlan.name} <span>→</span></button>
       </div>}
 

@@ -1,12 +1,3 @@
-export const resourceTabs = [
-  "Lectures",
-  "PDFs",
-  "Slideshows",
-  "Audio Recordings",
-  "Scholar Collections",
-  "Articles",
-] as const;
-
 export type LibraryResource = {
   id: number;
   image: string;
@@ -29,14 +20,14 @@ export const libraryResources: LibraryResource[] = [
   { id: 5, image: "/resources/resource-open-book.webp", title: "Raising Righteous Children", scholar: "Dr. Aisha Waheed", description: "Faith-centered guidance for nurturing resilient and compassionate children.", format: "Articles", topic: "Community", date: "2025-08-28", language: "English", collection: "Family Life", sourceUrl: "https://drive.google.com/" },
 ];
 
-export const formatCounts = [
-  ["Workshops", 102],
-  ["PDFs", 86],
-  ["Slideshows", 72],
-  ["Audio Recordings", 72],
-  ["Lectures", 72],
-  ["Scholar Collections", 72],
-  ["Articles", 41],
+export const resourceFormats = [
+  "Workshops",
+  "PDFs",
+  "Slideshows",
+  "Audio Recordings",
+  "Lectures",
+  "Scholar Collections",
+  "Articles",
 ] as const;
 
 export const popularTopics = [

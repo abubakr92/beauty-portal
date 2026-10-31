@@ -164,7 +164,6 @@ export const categoryFilters = [
   "Fashion/Clothing",
   "Education",
   "Shops",
-  "Prayer",
 ];
 
 export const trendingCategories = [
